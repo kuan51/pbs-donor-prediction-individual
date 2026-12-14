@@ -1,0 +1,12 @@
+# Project data stays off GitHub (course rule). The notebooks read it from the group repo.
+data/
+*.rds
+*.parquet
+*.csv
+*.xlsx
+
+# Quarto and R build files
+.quarto/
+*_files/
+.Rhistory
+.Rproj.user/
