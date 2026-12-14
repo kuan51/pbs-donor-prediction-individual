@@ -55,14 +55,11 @@ We split the question in two.
 
 ## My contribution
 
-> **Draft for Rex to edit.** Taken from the group repo's commit history. Rewrite in your own words.
-
-- **Data cleaning that the whole team used.** I wrote the cleaning notebook that turns the nine raw tables into clean R and Python files. I found that some payment rows were copies, confirmed it with the data's author, and removed them.
-- **Exploratory analysis.** My [EDA notebook](https://kuan51.github.io/pbs-donor-prediction/notebook-pages/rex-eda.html) checks every key and link across the nine tables. It found a field that restates the outcome and would have leaked the answer into a model. It also settled our unit of analysis: the person, not the household.
-- **Both models.** I built Model 1 and Model 2 and wrote the [final model notebook](https://kuan51.github.io/pbs-donor-prediction/notebook-pages/rex-model-final.html): 40 charts, cross-validation, a forward test over 15 years, and a business value section.
-- **The dashboard and team site.** I built the [Quarto dashboard](https://kuan51.github.io/pbs-donor-prediction/) that PBS Utah can open in a browser. Every number on it is written by the model notebook, not typed by hand.
-- **Team repo and presentation.** I set up the shared repo and its conventions, and I presented the method to PBS Utah.
-- **AI-assisted workflow.** I used Claude Code as a pair programmer. I asked the question, it drafted R code, and I ran and checked every result before it went into a notebook. Both notebooks include a note on how I used it.
+- I created the team repo and setup conventions on how to work with the data.
+- I performed the exploratory data analysis that was crucial in developing the final plan for the group project.
+- Model 1 and model 2 were both my conceptualization to estimate the uplift effect of contacting donors.
+- I built the quarto dashboard hosted on github pages to complement the group repo.
+- I collaborated with my team to create the slide deck presentation with showed to PBS Utah.
 
 ## Business value
 
