@@ -102,14 +102,13 @@ We split the question in two.
 
 ## What I learned
 
-> **Draft for Rex to edit.** These need your own voice and examples.
-
-- **Beat the simple rule, or say you didn't.** A baseline a fundraiser can run by hand is the real bar. Admitting the model's edge was small made the rest of the work more credible.
-- **"Who will upgrade" and "who upgrades because we called" are different questions.** The second needs a randomized holdout. Observational records can't answer it.
-- **Pick metrics that fit rare events.** PR-AUC showed differences that ROC-AUC hid.
-- **EDA is where projects are won.** Most of the problems that would have sunk the models were found by checking keys, dates and field definitions before any modeling.
-- **Executives need one number and its range.** Plain words, one point per slide, and caveats said once and clearly.
-- **AI coding tools speed up the work, but checking stays with me.** I verified every number in R before it went into a notebook or slide.
+- How to develop an experiment to identify business value.
+- I learned the value in comparing a simple rule to a ML model and how to justify the business value.
+- It is important to distinguish events and causal relationships. In this project, who will upgrade and who upgrades because of contact generate similar lists, but measure different things. Understanding how to provide statistical evidence was crucial for designing this experiment.
+- Selecting a metric for success is important. We started with ROC-AUC but as we got deeper into the project, it became clear that this was the wrong choice. PR-AUC was a better judge because it measured the precision instead of accuracy.
+- Data exploration was crucial. I ended up doing a lot more data exploration later on during the modelling phase because I was starting to understand the project better and develop new questions. I realized that the EDA phase is most of the work and is crucial in understanding the business problem.
+- I had a difficult time taking all of the information and condensing it into something that could be explained to my team and to PBS. It is a skill to synthesize large quantities into digestible chunks.
+- AI tools speed up work, but not comprehension. I was able to create large amounts of exploratory analysis, but it got to a point where I was overwhelmed with trying to understand and parse the information it contained. I now value scope creep and keeping the amount of information to process to a manageable amount.
 
 ## Interview talking points
 
