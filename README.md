@@ -1,4 +1,4 @@
-# Finding PBS Utah's Next Mid-Level Donors
+# Finding PBS Utah's next mid-level donors
 
 **Rex Linder · MSBA Capstone (IS 6813), University of Utah · Fall 2026 · Group 4**
 
@@ -6,7 +6,7 @@
 
 > **Elevator pitch.** PBS Utah lost about $2.2 million a year in federal grants. To replace some of it, the station needs more donors who give $1,200 to $25,000 a year. I built two models on PBS Utah's synthetic donor data. The first ranks 38,221 small donors by their chance of moving up. The second measures what a gift officer's call adds, using a randomized holdout. Together they say who to call and where to stop: calling the top 520 names is expected to add about 67 mid-level donors and about $96,400 in credited giving in one year. We hand PBS Utah a repeatable experiment to confirm that on its own records.
 
-All data in this project is synthetic. It was built for teaching and is not PBS Utah's real donor file. No data is stored in this repo.
+All data in this project is synthetic: a teaching copy, not PBS Utah's real donor file. This repo holds none of it.
 
 ---
 
@@ -70,14 +70,14 @@ We split the question in two.
 | What a call adds | Called nominees reached the band 4.1 times the odds of held-out ones (range 1.9 to 8.8). The gap was largest for donors giving $600 to $1,199: 28% vs 9%. |
 | Calling the top 520 names | About 67 extra band givers next year: about 101 with calls vs 34 without. |
 | Dollar value | About $96,400 in credited giving, $28,500 of it the donors' own money. One year, before the cost of calls. |
-| Against the funding loss | About 4% of the $2.2 million in lost federal grants. It helps. It does not close the gap. |
+| Against the funding loss | About 4% of the $2.2 million in lost federal grants. It helps, but it does not replace the lost grants. |
 
 <p align="center">
   <img src="notebooks/model_final_figures/fig-added-curve-1.png" width="640"
        alt="Line chart of band givers that calls are expected to add, by how far down the list officers go. The gain rises fast and flattens after a few hundred names.">
 </p>
 
-<p align="center"><em>The gain from calls flattens after a few hundred names. We draw the line at name 520, the last donor who gave $600 to $1,199.</em></p>
+<p align="center"><em>The gain from calls flattens after a few hundred names. We set the cut-off at name 520, the last donor who gave $600 to $1,199.</em></p>
 
 **Why it matters beyond the dollars:**
 
@@ -89,10 +89,10 @@ We split the question in two.
 
 ## Difficulties we hit
 
-1. **The synthetic data had traps.** Some payment rows were copies, a 2021 system change made payment counts jump, and a `responded` field was computed from the outcome itself. Each one would have quietly broken a model. We caught them in EDA and confirmed the copies with the data's author.
-2. **The target is rare.** About 1 in 820 donors cross into the band each year. Accuracy means little on a target this rare, and ROC-AUC can look strong even when the top of the list is mostly misses. So we made PR-AUC our lead metric.
-3. **A simple rule nearly matched the model.** Sorting by last year's giving found almost as many band givers as logistic regression. We reported that honestly and moved the project's value to what a call adds.
-4. **The trial was small.** Only 8 held-out nominees reached the band. That makes the range on the call effect wide (odds ratio 1.9 to 8.8). Only more trial years can narrow it, which is why we recommend the experiment.
+1. **The synthetic data had traps.** Some payment rows were copies, a 2021 system change made payment counts jump, and a `responded` field was computed from the outcome itself. Each one would have broken a model without any error. We caught them in EDA and confirmed the copies with the data's author.
+2. **The target is rare.** About 1 in 820 donors cross into the band each year. Accuracy means little on a target this rare, and ROC-AUC can look strong even when the top of the list is mostly misses. We made PR-AUC our lead metric instead.
+3. **A simple rule nearly matched the model.** Sorting by last year's giving found almost as many band givers as logistic regression. We reported that and moved the project's focus to what a call adds.
+4. **The trial was small.** Only 8 held-out nominees reached the band. That makes the range on the call effect wide (odds ratio 1.9 to 8.8). Only more trial years can narrow it. That is why we recommend the experiment.
 5. **Prediction is not cause.** Our first uplift attempt used past solicitation records. Our professor pointed out that officers chose whom to ask, so that history can't show what a call causes. We dropped it and relied on the randomized holdout.
 6. **The funding figure.** Early documents used a $230,000 loss with no source. We replaced it with the $2.2 million in federal grants from public audited statements.
 7. **Telling the story.** Several rounds of feedback moved us from "here is a model" to "here is a method PBS Utah can run." Each round cut text and sharpened the one number per slide.
@@ -109,11 +109,11 @@ We split the question in two.
 
 ## Interview talking points
 
-- **Why the rule nearly won.** Last year's giving explains most of next year's. The model finds fewer than one extra band giver a year over the rule. The real value came from measuring what a call adds.
+- **Why the rule nearly won.** Last year's giving explains most of next year's. The model finds fewer than one extra band giver a year over the rule. Most of the project's value came from measuring what a call adds.
 - **How the randomized holdout removes officer bias.** Officers pick donors they expect to give. Comparing called and held-out nominees from the same shortlists cancels that out.
-- **Why PR-AUC over ROC-AUC.** With a 1-in-820 base rate, a no-skill model has a PR-AUC of about 0.001. Our 0.198 is a real lift; a 0.93 ROC-AUC sounds better than it is.
+- **Why PR-AUC over ROC-AUC.** With a 1-in-820 base rate, a no-skill model has a PR-AUC of about 0.001. Our 0.198 is a real lift. A 0.93 ROC-AUC sounds better than it is.
 - **The leak I caught.** The `responded` field looked like a strong predictor. It was computed from the same year's payments, so it restated the answer.
-- **Where to stop calling.** We draw the line at name 520, the last donor who gave $600 to $1,199. It is not a cliff: each call past it still adds a little. With PBS Utah's real cost per call, the stop could be set on profit.
+- **Where to stop calling.** We set the cut-off at name 520, the last donor who gave $600 to $1,199. It is not a cliff: each call past it still adds a little. With PBS Utah's real cost per call, the stop could be set on profit.
 - **What I'd do with real data.** Re-fit both models on PBS Utah's records, run the set-aside experiment for two years, and add call cost to choose the cut-off on profit, not on gain alone.
 
 ## The notebooks
