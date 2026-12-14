@@ -55,11 +55,11 @@ We split the question in two.
 
 ## My contribution
 
-- I created the team repo and setup conventions on how to work with the data.
-- I performed the exploratory data analysis that was crucial in developing the final plan for the group project.
-- Model 1 and model 2 were both my conceptualization to estimate the uplift effect of contacting donors.
-- I built the quarto dashboard hosted on github pages to complement the group repo.
-- I collaborated with my team to create the slide deck presentation with showed to PBS Utah.
+- **Team repo and conventions.** I created the team repo and set up the conventions for how we work with the data.
+- **Exploratory data analysis.** I did the [EDA](https://kuan51.github.io/pbs-donor-prediction/notebook-pages/rex-eda.html) that shaped the group's final plan.
+- **Both models.** I conceived Model 1 and Model 2 as a way to estimate the uplift from contacting donors, and built them in the [final model notebook](https://kuan51.github.io/pbs-donor-prediction/notebook-pages/rex-model-final.html).
+- **The dashboard.** I built the [Quarto dashboard](https://kuan51.github.io/pbs-donor-prediction/), hosted on GitHub Pages, to go with the group repo.
+- **The presentation.** I worked with my team on the slide deck we presented to PBS Utah.
 
 ## Business value
 
@@ -99,13 +99,13 @@ We split the question in two.
 
 ## What I learned
 
-- How to develop an experiment to identify business value.
-- I learned the value in comparing a simple rule to a ML model and how to justify the business value.
-- It is important to distinguish events and causal relationships. In this project, who will upgrade and who upgrades because of contact generate similar lists, but measure different things. Understanding how to provide statistical evidence was crucial for designing this experiment.
-- Selecting a metric for success is important. We started with ROC-AUC but as we got deeper into the project, it became clear that this was the wrong choice. PR-AUC was a better judge because it measured the precision instead of accuracy.
-- Data exploration was crucial. I ended up doing a lot more data exploration later on during the modelling phase because I was starting to understand the project better and develop new questions. I realized that the EDA phase is most of the work and is crucial in understanding the business problem.
-- I had a difficult time taking all of the information and condensing it into something that could be explained to my team and to PBS. It is a skill to synthesize large quantities into digestible chunks.
-- AI tools speed up work, but not comprehension. I was able to create large amounts of exploratory analysis, but it got to a point where I was overwhelmed with trying to understand and parse the information it contained. I now value scope creep and keeping the amount of information to process to a manageable amount.
+- **How to design an experiment that proves business value.** A model alone can't show what a call is worth. A test with a random set-aside can.
+- **Why to compare a simple rule with a machine learning model.** The rule set the bar, and the comparison is how I justified the model's business value.
+- **The difference between prediction and cause.** "Who will upgrade" and "who upgrades because we called" produce similar lists here, but they measure different things. Knowing what statistical evidence each one needs was key to designing the experiment.
+- **How much the success metric matters.** We started with ROC-AUC. As we went deeper, it became clear that was the wrong choice. PR-AUC was a better judge because it measures how many names at the top of the list are real upgraders.
+- **EDA is most of the work.** I kept exploring the data well into the modeling phase, because I understood the project better and had new questions. EDA is where I came to understand the business problem.
+- **Condensing is a skill.** I found it hard to turn a large amount of analysis into something my team and PBS Utah could follow. Breaking it into small, clear pieces takes real effort.
+- **AI tools speed up the work, not the understanding.** I could produce large amounts of analysis, but at some point I was overwhelmed trying to understand it all. I now guard against scope creep and keep the amount of information to a size I can digest.
 
 ## Interview talking points
 
